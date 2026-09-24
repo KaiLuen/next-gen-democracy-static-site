@@ -48,8 +48,11 @@ img {
 
 /* ---------- Typography ---------- */
 
+/* p.subheading: a paragraph set in the h3 style (second line of the index comparison cards) */
 h1,
-h2 {
+h2,
+h3,
+p.subheading {
   margin: 0 0 30px;
   color: inherit;
   font-family: var(--font-heading);
@@ -57,7 +60,9 @@ h2 {
   line-height: 1.25;
 }
 
-h2 {
+h2,
+h3,
+p.subheading {
   font-size: 24px;
 }
 
