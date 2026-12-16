@@ -11,6 +11,7 @@ A simple static website
 | `index.html` | 主頁 | `/` | ✔ |
 | `concept.html` | 概念 | `/2701024565.html` | ✔ |
 | `action.html` | 推動 | `/2551221205.html` | ✔ |
+| `faq.html` | 常見問題 | （新增，原站沒有） | ✔ |
 | `join-us.html` | 加入我們 | `/join-us.html` | 原站未放進導覽列 |
 | `about.html` | 關於 | `/3836426044.html` | 原站未放進導覽列（內容仍是 Weebly 預設文字） |
 
@@ -63,7 +64,8 @@ python -m http.server 8000
 
 - 每頁 `<head>` 都有各自的 description、canonical、Open Graph、Twitter Card 與網站圖示；canonical／`og:url` 一律用完整網址，首頁用結尾是 `/` 的網址。
 - `index.html` 另有 JSON-LD 結構化資料（`WebSite`＋`Organization`）。
-- 每頁頁尾有主頁、概念、推動的連結。「加入我們」「關於」內容失效，暫不放進頁尾，目前沒有任何頁面連到這兩頁。
+- `faq.html` 有 `FAQPage` 結構化資料，修改問答時 JSON-LD 裡的文字要跟頁面上的一致。每題的 `<details>` 有 id，可用 `faq.html#learning` 這種網址直接連到該題（會自動展開）。
+- 每頁頁尾有主頁、概念、推動、常見問題的連結。「加入我們」「關於」內容失效，暫不放進頁尾，目前沒有任何頁面連到這兩頁。
 - 網站在子路徑 `/next-gen-democracy-static-site/` 下，搜尋引擎只讀網域根目錄的 `robots.txt`，所以本 repo **不放** `robots.txt`，sitemap 要自己到 Search Console 提交。同理，瀏覽器只會自動找網域根目錄的 `/favicon.ico`，因此頁面用 `<link rel="icon">` 指定圖示。
 - 修改頁面內容時，記得一併更新該頁的 `description`／`og:description`／`twitter:description`（三者要一致），以及 `sitemap.xml` 的 `lastmod`。
 - 新增頁面時：複製既有頁面的 `<head>` 改 title、description、canonical、`og:url`，再加進 `sitemap.xml` 與每頁頁尾。

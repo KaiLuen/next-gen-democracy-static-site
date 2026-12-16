@@ -24,4 +24,16 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') setNav(false);
   });
+
+  // FAQ: a link to a question (faq.html#id) opens that question
+  function openFromHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var target = id && document.getElementById(id);
+    if (target && target.tagName === 'DETAILS') {
+      target.open = true;
+      target.scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
 })();

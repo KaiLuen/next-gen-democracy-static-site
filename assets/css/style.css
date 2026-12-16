@@ -346,6 +346,96 @@ a.button[href]:hover {
   background-color: rgba(0, 0, 0, 0.05);
 }
 
+/* ---------- FAQ (faq.html) ---------- */
+
+.section > .faq {
+  max-width: 900px;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--line);
+  /* Keeps a linked question (faq.html#id) clear of the fixed header */
+  scroll-margin-top: calc(var(--header-h) + 20px);
+}
+
+.faq-item:first-of-type {
+  border-top: 1px solid var(--line);
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::before {
+  flex: none;
+  content: "Q";
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* Plus sign that turns into a minus when open */
+.faq-item summary::after {
+  flex: none;
+  margin-left: auto;
+  content: "+";
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item summary:hover h2 {
+  opacity: 0.7;
+}
+
+.faq-item summary h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+  transition: opacity 0.2s ease;
+}
+
+.faq-answer {
+  display: flex;
+  gap: 16px;
+  padding: 0 0 10px;
+}
+
+.faq-answer::before {
+  flex: none;
+  content: "A";
+  color: var(--muted);
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.faq-answer p {
+  margin-bottom: 20px;
+}
+
+.faq-more {
+  margin: 40px 0 20px;
+  color: var(--muted);
+  text-align: center;
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {
